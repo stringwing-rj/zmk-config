@@ -37,6 +37,7 @@
 #define MSLOW 8
 #define MFAST 9
 #define MXSLOW 10
+#define MXFAST 11
 
 &led_strip {
     chain-length = <36>;
@@ -80,6 +81,12 @@
     };
 };
 
+&mmv_input_listener {
+    set_mxfast {
+        layers = <MXFAST>;
+        input-processors = <&zip_xy_scaler 4 1>; // Multiplies pointer speed by 4
+    };
+};
 
 
 
@@ -262,11 +269,6 @@
         adjust_layer {
             if-layers = <LOWER RAISE>;
             then-layer = <ADJUST>;
-        };
-
-        mxslow_layer {
-            if-layers = <MSLOW MFAST>;
-            then-layer = <MXSLOW>;
         };
     };
    
@@ -532,8 +534,8 @@
  * | ALT  | UNDO |  CUT | COPY |PASTE |SELECT|-------|    |-------|HOME  |  MB4 |Middle| MB5  |Reload| ENTER|
  * |      |      |      |      |      |      |                    |      |Br_Bck|      |Br_Fwd|      |      |
  * `-----------------------------------------/       /     \      \-----------------------------------------'
- *            |  ALT | CTRL |SHIFT |      | /SPACE  /       \BCKSP \  |      | SHIFT| MOUSE| MOUSE|
- *            |      |      |      |      |/       /         \      \ |      |      |    TG|    TG|
+ *            |  ALT | CTRL |SHIFT |      | /SPACE  /       \BCKSP \  |MXSLOW| SHIFT| MOUSE| MOUSE|
+ *            |      |      |      |      |/       /         \      \ |    mo|      |    TG|    TG|
  *             `----------------------------------'           '------''---------------------------'
  */
             display-name = "M_SLOW";
@@ -542,7 +544,7 @@
  &kp ESC  &trans &trans &trans &trans &trans                               &trans  &trans         &mmv MOVE_UP   &trans          &msc SCRL_UP   &trans
  &kp TAB  &trans &trans &trans &trans &trans                               &trans  &mmv MOVE_LEFT &mmv MOVE_DOWN &mmv MOVE_RIGHT &msc SCRL_DOWN &trans
  &kp LALT &trans &trans &trans &trans &trans &kp C_PP             &to BASE &trans  &trans         &trans         &trans          &trans         &trans
-           &kp LALT &kp LCTRL &kp LSHFT &trans &kp SPACE               &kp BSPC &trans &sk LSHFT &trans &trans
+           &kp LALT &kp LCTRL &kp LSHFT &trans &kp SPACE               &kp BSPC &mo MXSLOW &sk LSHFT &trans &trans
             >;
             sensor-bindings = <
                 &inc_dec_kp C_VOL_UP C_VOL_DN 
@@ -563,8 +565,8 @@
  * | ALT  | UNDO |  CUT | COPY |PASTE |SELECT|-------|    |-------|HOME  |  MB4 |Middle| MB5  |Reload| ENTER|
  * |      |      |      |      |      |      |                    |      |Br_Bck|      |Br_Fwd|      |      |
  * `-----------------------------------------/       /     \      \-----------------------------------------'
- *            |  ALT | CTRL |SHIFT |      | /SPACE  /       \BCKSP \  |      | SHIFT| MOUSE| MOUSE|
- *            |      |      |      |      |/       /         \      \ |      |      |    TG|    TG|
+ *            |  ALT | CTRL |SHIFT |MXFAST| /SPACE  /       \BCKSP \  |      | SHIFT| MOUSE| MOUSE|
+ *            |      |      |      |    mo|/       /         \      \ |      |      |    TG|    TG|
  *             `----------------------------------'           '------''---------------------------'
  */
             display-name = "M_FAST";
@@ -573,7 +575,7 @@
  &kp ESC  &trans &trans &trans &trans &trans                               &trans &trans         &mmv MOVE_UP   &trans          &msc SCRL_UP   &trans
  &kp TAB  &trans &trans &trans &trans &trans                               &trans &mmv MOVE_LEFT &mmv MOVE_DOWN &mmv MOVE_RIGHT &msc SCRL_DOWN &trans
  &kp LALT &trans &trans &trans &trans &trans &kp C_PP             &to BASE &trans &trans         &trans         &trans          &trans         &trans
-           &kp LALT &kp LCTRL &kp LSHFT &trans &kp SPACE               &kp BSPC &trans &sk LSHFT &trans &trans
+    &kp LALT &kp LCTRL &kp LSHFT &mo MXFAST &kp SPACE               &kp BSPC &trans &sk LSHFT &trans &trans
             >;
             sensor-bindings = <
                 &inc_dec_kp C_VOL_UP C_VOL_DN 
@@ -611,6 +613,37 @@
                 &inc_dec_kp PG_UP PG_DN
             >;
         };
+
+        mxfast_layer {
+ /*
+ * MXFAST 11
+ * ,-----------------------------------------.                    ,-----------------------------------------.
+ * | GUI  |      |RW_PRV|P-MUTE|NXT_FF|      |                    | BASE | MWl.L|PLA/SE|MWl.R |Search| GAME |
+ * |------+------+------+------+------+------|                    |------+------+------+------+------+------|
+ * | ESC  | MENU | R.SEL|   ^  |L.SEL | P_UP |                    |DELETE| LCLK | M Up | RCLK |WheelU|PLATFM|
+ * |------+------+------+------+------+------|                    |------+------+------+------+------+------|
+ * | TAB  |WIN_P+| <--  |   v  |  --> |P_DOWN|-------.    ,-------|END   |M Left|M Down|M Rigt|WheelD| BASE |
+ * |------+------+------+------+------+------|PLA/USE|    | BASE  |------+------+------+------+------+------|
+ * | ALT  | UNDO |  CUT | COPY |PASTE |SELECT|-------|    |-------|HOME  |  MB4 |Middle| MB5  |Reload| ENTER|
+ * |      |      |      |      |      |      |                    |      |Br_Bck|      |Br_Fwd|      |      |
+ * `-----------------------------------------/       /     \      \-----------------------------------------'
+ *            |  ALT | CTRL |SHIFT |      | /SPACE  /       \BCKSP \  |      | SHIFT| MOUSE| MOUSE|
+ *            |      |      |      |      |/       /         \      \ |      |      |    TG|    TG|
+ *             `----------------------------------'           '------''---------------------------'
+ */
+            display-name = "M_XFAST";
+            bindings = <
+&kp LGUI &none &mt C_RW C_PREV &mt C_MUTE C_PP &mt C_FF C_NEXT &none       &trans &msc SCRL_LEFT &trans         &msc SCRL_RIGHT &trans         &trans
+ &kp ESC  &trans &trans &trans &trans &trans                               &trans &trans         &mmv MOVE_UP   &trans          &msc SCRL_UP   &trans
+ &kp TAB  &trans &trans &trans &trans &trans                               &trans &mmv MOVE_LEFT &mmv MOVE_DOWN &mmv MOVE_RIGHT &msc SCRL_DOWN &trans
+ &kp LALT &trans &trans &trans &trans &trans &kp C_PP             &to BASE &trans &trans         &trans         &trans          &trans         &trans
+           &kp LALT &kp LCTRL &kp LSHFT &trans &kp SPACE               &kp BSPC &trans &sk LSHFT &trans &trans
+            >;
+            sensor-bindings = <
+                &inc_dec_kp C_VOL_UP C_VOL_DN 
+                &inc_dec_kp PG_UP PG_DN
+            >;
+        }; //
 
 
     };
