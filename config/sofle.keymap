@@ -346,13 +346,12 @@
             display-name = "raise";
 /* RAISE 2
  * ,-----------------------------------------.                     ,-----------------------------------------.
- * | GUI  |   \  | NEXT |PL/USE | PREV | MOUSE|                    | CAPS | NEXT |PL/USE| PREV | MOUSE|ADJUST|
- * |      |      |FORWRD|  MUTE |REWIND|    mo|                    |      |FORWRD| MUTE |REWIND|    to|    to|
+ * | GUI  | CAPS |  \   | PL/USE|   {  |  }   |                    | CAPS | NEXT |PL/USE| PREV | MOUSE|ADJUST|
+ * |      |      |   ~  |  MUTE |      |      |                    |      |FORWRD| MUTE |REWIND|    to|    to|
  * |------+------+------+-------+------+------|                    |------+------+------+------+------+------|
- * | ESC  | CAPS |  ?   |SHIFT  |SHIFT |  GUI |                    |DELETE|L.SEL |   ^  |R.SEL | P UP |  F2  |
- * |      |      |      |CTL ALT| CTRL |      |                    |      |      |      |      |      |      |
+ * | ESC  |n_dsh | m_dsh|   ?   |   [  |  ]   |                    |DELETE|L.SEL |   ^  |R.SEL | P UP |  F2  |
  * |------+------+------+-------+------+------|                    |------+------+------+------+------+------|
- * | TAB  |CP_WRD|  ALT |  CTRL | SHIFT| ALT  |-------.    ,-------|  END |  <-  |   v  |  ->  |   "  |   =  |
+ * | TAB  |CP_WRD|   <  |   >   |   (  |  )   |-------.    ,-------|  END |  <-  |   v  |  ->  |   "  |   =  |
  * |------+------+------+-------+------+------|PP MUTE|    | GAME  |------+------+------+------+------+------|
  * |      |      |      |       |      |      |Win-Snap| |TAB-LA/LC|      |      | WIN  |      |      |      |
  * | ALT  | UNDO | CUT  | COPY  |PASTE |SELECT|-------|    |-------| HOME | Menu |PASTE+| PRSCN|P DOWN| ENTER|
@@ -362,10 +361,10 @@
  *            `------------------------------------'           '------''---------------------------'
  */
             bindings = <
-      &trans &kp NUBS &mt C_RW C_PREV &mt C_MUTE C_PP &mt C_FF C_NEXT &mo MOUSE        &kp CAPS &mt C_RW C_PREV  &mt C_MUTE C_PP &mt C_FF C_NEXT &to MOUSE &to ADJUST
-             &trans &kp CAPS &kp QMARK &sk LS(LC(LALT)) &sk LS(LCTRL) &sk LGUI         &kp DEL &kp LS(LC(LEFT))  &kp UP &kp LS(LC(RIGHT))     &kp PG_UP &kp F2
-             &trans &caps_word &sk LALT &sk LCTRL     &sk LSHFT     &sk LALT           &kp END  &kp LEFT         &kp DOWN  &kp RIGHT          &kp LS(N2) &kp LS(SQT)
-          &trans &kp LC(Z) &kp LC(X) &kp LC(C) &kp LC(V) &kp LC(A)  &trans    &to GAME &kp HOME &kp C_MENU       &kp LG(V) &kp PSCRN          &kp PG_DN &trans
+ &trans &kp CAPS &mt TILDE2 NUBS &mt C_MUTE C_PP &kp LS(LBKT) &kp LS(RBKT)        &kp CAPS &mt C_RW C_PREV  &mt C_MUTE C_PP &mt C_FF C_NEXT &to MOUSE &to ADJUST
+          &trans &n_dsh     &m_dsh   &kp QMARK &kp LBKT  &kp RBKT                 &kp DEL &kp LS(LC(LEFT))  &kp UP &kp LS(LC(RIGHT))     &kp PG_UP  &kp F2
+          &trans &caps_word &kp LT   &kp GT    &kp LPAR  &kp RPAR                 &kp END &kp LEFT          &kp DOWN  &kp RIGHT          &kp LS(N2) &kp LS(SQT)
+          &trans &kp LC(Z) &kp LC(X) &kp LC(C) &kp LC(V) &kp LC(A)  &trans  &to GAME &kp HOME &kp C_MENU    &kp LG(V) &kp PSCRN          &kp PG_DN  &trans
                                          &trans  &trans  &trans  &trans  &trans             &trans  &trans  &trans  &tog MOUSE  &trans
             >;
             sensor-bindings = <
@@ -379,11 +378,11 @@
  * ,-----------------------------------------.                    ,-----------------------------------------.
  * | GUI  |      |      |      |   {  |  }   |                    | F13  |  F14 |  F15 |  F16 |  F17 | GAME |
  * |------+------+------+------+------+------|                    |------+------+------+------+------+------|
- * | ESC  |      |   —  |   ?  |   [  |  ]   |                    | F12  | 	F7  |  F8  |  F9  |	 F18 | BASE |
+ * | ESC  |   –  |   —  |   ?  |   [  |  ]   |                    | F12  | 	F7  |  F8  |  F9  |	 F18 | PLATF|
  * |------+------+------+------+------+------|                    |------+------+------+------+------+------|
- * | TAB  |  "   |   <  |  >   |   (  |  )   |-------.    ,-------| F11  |  F4  |  F5  |  F6  |  F19 | NUMLK|
+ * | TAB  |  "   |   <  |  >   |   (  |  )   |-------.    ,-------| F11  |  F4  |  F5  |  F6  |  F19 | BASE |
  * |------+------+------+------+------+------|MIPS OFF|  |MIPS OFF|------+------+------+------+------+------|
- * |      |  \   |   ~  |   –  |   <  |  >   |-------|    |-------| F10  |  F1  |  F2  |  F3  |	 F20 |   "  |
+ * |      |  \   |   ~  |   =  |   <  |  >   |-------|    |-------| F10  |  F1  |  F2  |  F3  |	 F20 |   "  |
  * |      |   ~  |      |      |      |      |                    |      |      |      |      |      |      |
  * `-----------------------------------------/       /     \      \-----------------------------------------'
  *            | ALT  | CTRL |SHIFT |LOWER | /SPACE  /       \BCKSP \  |      | ENTER| MOUSE| MOUSE|
@@ -393,9 +392,9 @@
             display-name = "adjust";
             bindings = <
             &trans &none &none &none   &kp LS(LBKT) &kp LS(RBKT)                             &kp F13 &kp F14 &kp F15 &kp F16 &kp F17  &to GAME
-            &trans &none &m_dsh &kp QMARK &kp LBKT  &kp RBKT                                 &kp F12 &kp F7 &kp F8 &kp F9 &kp F18     &to PLATF
-            &trans &kp LS(N2) &kp LT &kp GT   &kp LPAR &kp RPAR                              &kp F11 &kp F4 &kp F5 &kp F6 &kp F19     &to BASE
-&trans &mt TILDE2 NUBS &kp TILDE2 &n_dsh &kp LT  &kp GT &rgb_ug RGB_TOG      &rgb_ug RGB_TOG &kp F10 &kp F1 &kp F2 &kp F3 &kp F20     &kp LS(N2)
+            &trans &n_dsh &m_dsh &kp QMARK  &kp LBKT &kp RBKT                                &kp F12 &kp F7 &kp F8 &kp F9 &kp F18     &to PLATF
+            &trans &kp LS(N2) &kp LT &kp GT &kp LPAR &kp RPAR                                &kp F11 &kp F4 &kp F5 &kp F6 &kp F19     &to BASE
+&trans &mt TILDE2 NUBS &kp TILDE2 &kp EQUAL &kp LT   &kp GT &rgb_ug RGB_TOG  &rgb_ug RGB_TOG &kp F10 &kp F1 &kp F2 &kp F3 &kp F20     &kp LS(N2)
                          &trans &trans  &trans &trans  &trans                                  &trans  &trans &trans &to MOUSE &to MOUSE
             >;
             sensor-bindings = <
