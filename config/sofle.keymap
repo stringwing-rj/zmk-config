@@ -351,7 +351,7 @@
  * | ESC  | CAPS |  ?   |SHIFT  |SHIFT |  GUI |                    |DELETE|L.SEL |   ^  |R.SEL | P UP |  F2  |
  * |      |      |      |CTL ALT| CTRL |      |                    |      |      |      |      |      |      |
  * |------+------+------+-------+------+------|                    |------+------+------+------+------+------|
- * | TAB  |CP_WRD|  ALT |  CTRL | SHIFT| ALT  |-------.    ,-------|  END |  <-  |   v  |  ->  |   "  |   @  |
+ * | TAB  |CP_WRD|  ALT |  CTRL | SHIFT| ALT  |-------.    ,-------|  END |  <-  |   v  |  ->  |   "  |   =  |
  * |------+------+------+-------+------+------|PP MUTE|    | GAME  |------+------+------+------+------+------|
  * |      |      |      |       |      |      |Win-Snap| |TAB-LA/LC|      |      | WIN  |      |      |      |
  * | ALT  | UNDO | CUT  | COPY  |PASTE |SELECT|-------|    |-------| HOME | Menu |PASTE+| PRSCN|P DOWN| ENTER|
@@ -363,7 +363,7 @@
             bindings = <
       &trans &kp NUBS &mt C_RW C_PREV &mt C_MUTE C_PP &mt C_FF C_NEXT &mo MOUSE        &kp CAPS &mt C_RW C_PREV  &mt C_MUTE C_PP &mt C_FF C_NEXT &to MOUSE &to ADJUST
              &trans &kp CAPS &kp QMARK &sk LS(LC(LALT)) &sk LS(LCTRL) &sk LGUI         &kp DEL &kp LS(LC(LEFT))  &kp UP &kp LS(LC(RIGHT))     &kp PG_UP &kp F2
-             &trans &caps_word &sk LALT &sk LCTRL     &sk LSHFT     &sk LALT           &kp END  &kp LEFT         &kp DOWN  &kp RIGHT          &kp LS(N2) &kp LS(SQT)
+             &trans &caps_word &sk LALT &sk LCTRL     &sk LSHFT     &sk LALT           &kp END  &kp LEFT         &kp DOWN  &kp RIGHT          &kp LS(N2) &kp EQUAL
           &trans &kp LC(Z) &kp LC(X) &kp LC(C) &kp LC(V) &kp LC(A)  &trans    &to GAME &kp HOME &kp C_MENU       &kp LG(V) &kp PSCRN          &kp PG_DN &trans
                                          &trans  &trans  &trans  &trans  &trans             &trans  &trans  &trans  &tog MOUSE  &trans
             >;
